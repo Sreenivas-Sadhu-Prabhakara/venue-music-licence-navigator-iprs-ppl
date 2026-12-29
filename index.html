@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Venue music-licence navigator (IPRS / PPL / Novex) · Open MSME</title>
+  <meta name="description" content="Find out which music licences a hotel, banquet hall, restaurant or event in India needs — IPRS for the song, a sound-recording licence (PPL) for the track, Novex flagged as disputed — with a tariff estimate from rates you confirm and draft application letters. No fees invented; nothing leaves your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Venue music-licence navigator (IPRS / PPL / Novex) · Open MSME">
+  <meta property="og:description" content="Which music licences does your venue need? Names the licences with the rule behind each, estimates the tariff from rates you confirm, and drafts the application letters.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">music licence</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Tourism &amp; hospitality · India</div>
+        <h1>Venue music-licence navigator</h1>
+        <p class="lede">Playing music in public engages more than one copyright. Answer a few questions and this tool names which licences apply — IPRS for the song, a sound-recording licence for the track, Novex flagged as disputed — shows the rule behind each, estimates the tariff from rates you confirm, and drafts the application letters.</p>
+        <div class="who">
+          <span class="pill">Banquet halls &amp; resorts</span>
+          <span class="pill">Restaurants &amp; bars</span>
+          <span class="pill">Event organisers</span>
+          <span class="pill reg">Copyright Act, 1957</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card">
+          <h2>About your venue</h2>
+
+          <div class="field">
+            <label for="venueType">Venue type</label>
+            <div class="inp">
+              <select id="venueType">
+                <option value="banquet">Banquet hall / function venue</option>
+                <option value="hotel">Hotel or resort</option>
+                <option value="restaurant" selected>Restaurant, cafe or bar</option>
+                <option value="event">Event / wedding held at a venue</option>
+                <option value="retail">Shop or retail space</option>
+                <option value="other">Other venue</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>What music is played in public here?</label>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="recorded" checked>
+                <span class="t"><b>Recorded music / sound recordings</b><span>Background playlists, a DJ, streamed tracks, or TV/radio relayed in the venue.</span></span></label>
+              <label class="check"><input type="checkbox" id="live">
+                <span class="t"><b>Live performance of music</b><span>A band, singer or musician performing songs live.</span></span></label>
+              <label class="check"><input type="checkbox" id="ownOnly">
+                <span class="t"><b>Only our own original works</b><span>Only compositions/recordings we created ourselves — nothing from any label or writer's catalogue.</span></span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card sticky">
+          <h2>Licences that apply</h2>
+          <div class="result-primary">
+            <div class="k">Estimated total (draft)</div>
+            <div class="v" id="total-main">—</div>
+            <div class="sub" id="total-sub">Enter and confirm rates below to build an estimate.</div>
+          </div>
+          <div id="verdict-head" class="muted"></div>
+          <div id="verdicts"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Tariff estimate</h2>
+        <p class="muted">No fee is built into this tool — tariffs change and are set by each society. Open each society's own tariff page, read the rate for a venue of your kind, and enter it here. The total is the tool's arithmetic on <em>your</em> figures, and stays a <span class="draftflag">draft</span> until you confirm every rate.</p>
+        <div id="estimate"></div>
+      </section>
+
+      <section class="card">
+        <h2>Application letters</h2>
+        <p class="muted">Fill in the details below and the tool drafts a letter to each applicable society. These are the tool's own wording — <strong>working drafts, not official forms</strong>. Check each society's current application process before sending.</p>
+        <div class="row2">
+          <div class="field">
+            <label for="v-name">Venue / business name</label>
+            <div class="inp"><input type="text" id="v-name" placeholder="e.g. Blue Orchid Banquets" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label for="v-contact">Contact (name, phone, email)</label>
+            <div class="inp"><input type="text" id="v-contact" placeholder="e.g. R. Menon · 90000 00000 · hall@example.in" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="v-address">Venue address</label>
+          <div class="inp"><input type="text" id="v-address" placeholder="e.g. 12 MG Road, Pune 411001" autocomplete="off"></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary" id="draft" type="button">Draft letters</button>
+          <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+        </div>
+        <div id="letters"></div>
+      </section>
+
+      <section class="prose">
+        <h2>How it decides</h2>
+        <p>Under the <strong>Copyright Act, 1957</strong>, performing a work in public or communicating it to the public is a right of the copyright owner (s.14), and only a <strong>registered copyright society</strong> may issue licences for it (s.33). A recorded song carries <em>two</em> separate copyrights — the musical/literary work (the tune and lyrics) and the sound recording (the released track) — so public playback can need two separate licences.</p>
+        <p><strong>IPRS</strong> is the registered society for the musical and literary work. A <strong>sound-recording licence</strong> covers the recording itself; <strong>PPL India</strong> was registered as a copyright society for sound recordings on 11 June 2026. <strong>Novex and RMPL</strong> separately claim to license some labels' recordings, but Novex is not a registered society and courts have divided on its right to license — this tool always marks that claim <strong>disputed</strong> and never tells you it is required.</p>
+        <p>Live performance of existing songs engages <strong>IPRS</strong>; a sound-recording licence is engaged only when a <em>recording</em> is actually played (backing tracks, a DJ, interval music, a TV/radio relay). This tool shows the rule behind every line. It does not make you licensed or compliant — only the societies grant a licence.</p>
+
+        <details class="assumptions">
+          <summary>A worked example (made-up figures)</summary>
+          <p>These numbers are invented to show the shape — they are <strong>not</strong> real tariffs. "Blue Orchid Banquets", a banquet hall, plays recorded music and hosts live singers. The tool flags: <strong>IPRS — needed</strong> (the songs), <strong>PPL India — needed</strong> (the recordings), <strong>Novex/RMPL — disputed</strong> (verify the labels). The owner opens iprs.org and pplindia.org/tariff, reads the annual rates for a banquet hall — say ₹25,000 and ₹18,000 — enters them, and ticks "confirmed". The draft total reads ₹43,000. It is clearly a draft built from the owner's own confirmed figures, not a quote from the societies.</p>
+        </details>
+
+        <div class="note">Guidance to help you ask the right society the right question — not legal advice and not a licence. Tariffs, the registration status of each body and the Novex/RMPL dispute change over time: confirm the current position with each society (or a lawyer) before you pay or sign.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/navigator.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

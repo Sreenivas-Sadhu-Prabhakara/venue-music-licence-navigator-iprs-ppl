@@ -1,0 +1,46 @@
+:root{--tool:#6d28d9} /* violet accent for this tool */
+
+/* ---- tool-specific components (shared style.css is left untouched) ---- */
+
+/* checkbox questions */
+.checks{display:flex;flex-direction:column;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{width:18px;height:18px;margin-top:2px;flex:0 0 auto;accent-color:var(--tool)}
+.check .t{font-size:.92rem}
+.check .t b{display:block;color:var(--ink);font-weight:600}
+.check .t span{color:var(--ink-3);font-size:.82rem}
+
+/* verdict cards */
+.verdict{border:1px solid var(--line);border-left-width:4px;border-radius:var(--radius);padding:14px 16px;margin:0 0 12px;background:var(--surface)}
+.verdict.needed{border-left-color:var(--bad)}
+.verdict.verify{border-left-color:var(--warn)}
+.verdict.disputed{border-left-color:var(--ink-3)}
+.verdict.conditional{border-left-color:var(--ok)}
+.verdict .vhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;justify-content:space-between}
+.verdict .vname{font-weight:700;font-size:1rem}
+.verdict .vname small{font-weight:400;color:var(--ink-3);font-size:.78rem;display:block}
+.badge{font-family:var(--mono);font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap}
+.verdict p{margin:8px 0 0;font-size:.88rem;color:var(--ink-2)}
+.verdict .caveat{color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.verdict .rules{font-size:.8rem;color:var(--ink-3);margin-top:8px}
+.verdict .rules li{margin:3px 0}
+.verdict .src{font-size:.78rem;margin-top:8px}
+
+/* estimate rows (stacked — phone safe, no wide table) */
+.erow{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 12px;background:var(--surface)}
+.erow .etop{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:space-between;align-items:baseline}
+.erow .ename{font-weight:600}
+.erow .egrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.erow .amount{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600}
+.erow .msg{font-size:.82rem;color:var(--ink-2);margin-top:8px}
+.erow .msg.bad{color:var(--bad)}
+.erow .conf{display:flex;gap:9px;align-items:flex-start;margin-top:10px;font-size:.84rem;cursor:pointer}
+.erow .conf input{width:18px;height:18px;margin-top:1px;accent-color:var(--tool)}
+.draftflag{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--warn);text-transform:uppercase}
+
+/* letters */
+.letter{margin:0 0 18px}
+.letter h3{font-size:.98rem;margin:0 0 6px}
+.letter pre{white-space:pre-wrap;word-break:break-word}
+.muted{color:var(--ink-3);font-size:.85rem}
+.empty{color:var(--ink-2);font-size:.9rem;background:var(--surface-2);border:1px dashed var(--line-2);border-radius:var(--radius);padding:16px}

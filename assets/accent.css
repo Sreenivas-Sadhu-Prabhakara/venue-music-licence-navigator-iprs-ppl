@@ -38,6 +38,9 @@
 .erow .conf input{width:18px;height:18px;margin-top:1px;accent-color:var(--tool)}
 .draftflag{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--warn);text-transform:uppercase}
 
+/* links inside tool components aren't <p>/<li>, so underline them too (WCAG 1.4.1) */
+.erow a,.verdict .vname a{text-decoration:underline;text-underline-offset:3px}
+
 /* letters */
 .letter{margin:0 0 18px}
 .letter h3{font-size:.98rem;margin:0 0 6px}
